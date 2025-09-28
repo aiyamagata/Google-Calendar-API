@@ -1,0 +1,14 @@
+# Slack API 設定ファイル
+# このファイルを .env にコピーして、実際の値を設定してください
+
+# Bot User OAuth Token (xoxb-で始まるトークン)
+SLACK_BOT_TOKEN=xoxb-your-bot-token-here
+
+# デフォルトチャンネル
+SLACK_DEFAULT_CHANNEL=#general
+
+# アプリケーション名
+SLACK_APP_NAME=My Slack Bot
+
+# デバッグモード (true/false)
+SLACK_DEBUG=false

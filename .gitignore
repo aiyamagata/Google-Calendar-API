@@ -1,0 +1,46 @@
+# 機密情報を除外
+.env
+*.env
+token.json
+token.pickle
+credentials.json
+
+# Bot Tokenを含むファイル
+*_with_token.py
+quick_test.py
+safe_test.py
+
+# Python関連
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE関連
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS関連
+.DS_Store
+Thumbs.db
+
+# ログファイル
+*.log
