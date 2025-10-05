@@ -4,12 +4,20 @@
 
 ## 機能
 
+### 基本機能
 - 指定したチャンネルにメッセージを投稿
 - Bot User OAuth Token を使用した認証
 - リッチメッセージ（Block Kit）の送信
 - スレッド返信機能
 - チャンネル情報の取得
 - チャンネル一覧の取得
+
+### 🆕 カレンダー連携機能（発展課題）
+- **Google Calendar API との連携**
+- **毎朝9時にカレンダーの予定を自動投稿**
+- **今日の予定を美しくフォーマットして表示**
+- **スケジューラー機能**
+- **エラーハンドリングとログ機能**
 
 ## 必要な準備
 
@@ -120,11 +128,15 @@ if response and response.get("ok"):
 
 ```
 SlackAPI/
-├── slack_client.py      # メインのSlackClientクラス
-├── simple_sender.py     # シンプルな送信スクリプト
-├── example_usage.py     # 使用例とサンプルコード
-├── requirements.txt     # 依存関係
-└── README.md           # このファイル
+├── slack_client.py              # メインのSlackClientクラス
+├── google_calendar_client.py    # Google Calendar API クライアント
+├── calendar_scheduler.py        # カレンダー予定自動投稿スケジューラー
+├── simple_calendar_bot.py       # 初心者向け簡単実行スクリプト
+├── simple_sender.py             # シンプルな送信スクリプト
+├── example_usage.py             # 使用例とサンプルコード
+├── requirements.txt             # 依存関係
+├── カレンダー連携_セットアップガイド.md  # カレンダー連携の詳細ガイド
+└── README.md                   # このファイル
 ```
 
 ## 実行例
@@ -140,6 +152,24 @@ python simple_sender.py
 ```bash
 python example_usage.py
 ```
+
+### 🆕 カレンダー連携ボットの実行
+
+#### 初心者向け（推奨）
+```bash
+python simple_calendar_bot.py
+```
+
+#### コマンドライン実行
+```bash
+# テスト投稿
+python calendar_scheduler.py --channel "#general" --test
+
+# 毎朝9時に自動投稿開始
+python calendar_scheduler.py --channel "#general" --time "09:00"
+```
+
+詳細なセットアップ方法は [カレンダー連携_セットアップガイド.md](カレンダー連携_セットアップガイド.md) を参照してください。
 
 ## チャンネルIDの取得方法
 
